@@ -95,7 +95,12 @@ footer strong{color:var(--gold)}
 /* Campus photo banner and institutional gallery */
 .campus-banner{max-width:1240px;margin:0 auto 0;padding:0 20px}
 .campus-banner-inner{height:clamp(210px,32vw,380px);border-radius:22px;overflow:hidden;position:relative;background:#123d2b;box-shadow:0 10px 30px rgba(16,75,50,.12)}
-.campus-banner-inner img{width:100%;height:100%;object-fit:contain;object-position:center center;display:block;background:#123d2b;transition:opacity .65s ease}.campus-banner-inner img.is-fading{opacity:.15}
+/* Right-to-left campus slideshow */
+.campus-banner-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;background:#123d2b;transform:translateX(0);transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+.campus-banner-inner img.slide-next{transform:translateX(100%);z-index:1}
+.campus-banner-inner img.slide-current{transform:translateX(0);z-index:1}
+.campus-banner-inner img.slide-leaving{transform:translateX(-100%);z-index:1}
+@media(prefers-reduced-motion:reduce){.campus-banner-inner img{transition-duration:.01ms}}
 .campus-banner-inner:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,43,28,.52),rgba(9,43,28,.05) 80%)}
 .campus-banner-caption{position:absolute;z-index:2;left:clamp(18px,4vw,45px);bottom:clamp(16px,4vw,35px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35);max-width:620px}
 .campus-banner-caption h2{font-size:clamp(23px,3.5vw,38px);margin:0 0 8px;line-height:1.15}
@@ -305,28 +310,47 @@ footer strong{color:var(--gold)}
 <script>
 (() => {
  const slides = [
-  {src:"assets/campus-hero.png", alt:"VHTTI campus"},
+  {src:"assets/F24A0524.JPG.jpeg", alt:"VHTTI students during practical training"},
+  {src:"assets/F24A1205.JPG.jpeg", alt:"VHTTI students and guests in a training session"},
+  {src:"assets/IMG_0187.JPG (1).jpeg", alt:"VHTTI campus building"},
   {src:"assets/banner-award-presentation.webp", alt:"VHTTI student receiving an award"},
-  {src:"assets/banner-worldskills-winner.webp", alt:"VHTTI WorldSkills Tanzania winner"},
-  {src:"assets/banner-airport-visit.webp", alt:"VHTTI students during an airport visit"},
   {src:"assets/banner-industry-visit.webp", alt:"VHTTI students during an industry visit"},
   {src:"assets/banner-outdoor-training.webp", alt:"VHTTI students in outdoor practical training"},
   {src:"assets/banner-graduation-group.webp", alt:"VHTTI graduation group"},
   {src:"assets/banner-graduation-ceremony.webp", alt:"VHTTI graduation ceremony"}
  ];
- const image = document.getElementById("campus-slideshow-image");
- if (!image) return;
+ const frame = document.querySelector(".campus-banner-inner");
+ const firstImage = document.getElementById("campus-slideshow-image");
+ if (!frame || !firstImage || slides.length < 2) return;
  let current = 0;
- window.setInterval(() => {
-  current = (current + 1) % slides.length;
-  image.classList.add("is-fading");
-  window.setTimeout(() => {
-   image.src = slides[current].src;
-   image.alt = slides[current].alt;
-   image.onload = () => image.classList.remove("is-fading");
-   image.onerror = () => image.classList.remove("is-fading");
-  }, 350);
- }, 5000);
+ firstImage.classList.add("slide-current");
+
+ function showNextSlide() {
+  const nextIndex = (current + 1) % slides.length;
+  const nextSlide = slides[nextIndex];
+  const incoming = new Image();
+  incoming.alt = nextSlide.alt;
+  incoming.className = "slide-next";
+  incoming.decoding = "async";
+  incoming.onload = () => {
+   const outgoing = frame.querySelector("img.slide-current");
+   frame.insertBefore(incoming, frame.querySelector(".campus-banner-caption"));
+   requestAnimationFrame(() => requestAnimationFrame(() => {
+    incoming.classList.remove("slide-next");
+    incoming.classList.add("slide-current");
+    if (outgoing) {
+     outgoing.classList.remove("slide-current");
+     outgoing.classList.add("slide-leaving");
+     outgoing.addEventListener("transitionend", () => outgoing.remove(), {once:true});
+    }
+    current = nextIndex;
+    incoming.id = "campus-slideshow-image";
+   }));
+  };
+  incoming.onerror = () => { /* Keep the current slide if an image cannot load. */ };
+  incoming.src = nextSlide.src;
+ }
+ window.setInterval(showNextSlide, 5000);
 })();
 </script>
 <script>
