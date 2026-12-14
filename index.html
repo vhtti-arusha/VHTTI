@@ -10,9 +10,9 @@
 <title>VHTTI Digital Portal</title>
 <style>
 :root{
- --green:#176B45;--deep:#104B32;--blue:#245A85;--gold:#F4C542;
- --off:#F6F5EF;--white:#fff;--text:#263746;--muted:#687987;
- --line:#E1E8E2;--softgreen:#E7F3EA;--softblue:#E8F0F8;--softgold:#FFF5D6;
+ --green:#147A55;--deep:#103F36;--blue:#236B9A;--gold:#E7B93F;
+ --off:#F3F7F6;--white:#fff;--text:#243746;--muted:#687987;
+ --line:#DCE8E5;--softgreen:#E4F3EC;--softblue:#E5F1F9;--softgold:#FFF5D9;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -111,6 +111,20 @@ footer strong{color:var(--gold)}
 @media(max-width:760px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-card img{height:160px}.campus-banner{padding:0 13px}}
 @media(max-width:470px){.gallery-grid{grid-template-columns:1fr}.gallery-card img{height:205px}}
 
+
+/* Refreshed portal details */
+.portal-card{position:relative;overflow:hidden;border-color:#D8E7E2}
+.portal-card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--green),var(--blue),var(--gold))}
+.tile-icon{box-shadow:inset 0 0 0 1px rgba(20,70,65,.05)}
+.new-badge{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:20px;background:#DFF5E9;color:#11633F;border:1px solid #A8DDBD;font-size:10px;font-weight:850;letter-spacing:.08em}
+.campus-banner-inner img{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.campus-banner-inner img.is-active{opacity:1}
+.campus-banner-inner:after{pointer-events:none}
+.brand-contact a{color:#fff;text-decoration:none}
+.brand-contact a:hover{text-decoration:underline}
+.resource{box-shadow:0 4px 14px rgba(16,63,54,.035);transition:transform .18s,border-color .18s}
+.resource:hover{transform:translateY(-2px);border-color:#B8D8CE}
+@media(max-width:600px){.new-badge{font-size:9px;padding:3px 8px}}
 </style>
 </head>
 <body>
@@ -124,7 +138,7 @@ footer strong{color:var(--gold)}
    <div class="brand-contact">
     <span>Block J, Plot No. 262, Njiro, Arusha, Tanzania</span>
     <span>P.O. Box 1434, Arusha</span>
-    <span>Email: <a href="mailto:vhtti@veta.go.tz" style="color:#fff">vhtti@veta.go.tz</a> &nbsp; | &nbsp; Telephone: To be updated</span>
+    <span>Email: <a href="mailto:vhtti@veta.go.tz">vhtti@veta.go.tz</a> &nbsp; | &nbsp; Telephone: <a href="tel:+255741500530">+255 741 500 530</a></span>
    </div>
   </div>
   <div class="brand-logo-wrap"><img class="brand-logo" src="VHTTI_VETA_Logo.png" alt="Nembo ya VETA"></div>
@@ -132,7 +146,18 @@ footer strong{color:var(--gold)}
 </header>
 
 <section class="campus-banner" aria-label="VHTTI campus">
- <div class="campus-banner-inner"><img src="https://vhtti-arusha.github.io/VHTTI/assets/campus-hero.png" alt="VHTTI campus surrounded by landscaped gardens"><div class="campus-banner-caption"><h2>Welcome to VHTTI</h2><p>Learning, practical skills and professional excellence in hospitality and tourism.</p></div></div>
+ <div class="campus-banner-inner" id="campus-slideshow">
+  <img class="is-active" src="assets/campus-hero.png" alt="VHTTI campus surrounded by landscaped gardens">
+  <img src="assets/campus-main-building.jpg" alt="VHTTI main campus building" loading="lazy">
+  <img src="assets/campus-building-2.jpg" alt="VHTTI institute facilities" loading="lazy">
+  <img src="assets/campus-garden.jpg" alt="VHTTI landscaped garden" loading="lazy">
+  <img src="assets/classroom-learning-1.jpg" alt="Classroom learning at VHTTI" loading="lazy">
+  <img src="assets/classroom-learning-2.jpg" alt="Teaching and learning at VHTTI" loading="lazy">
+  <img src="assets/culinary-practical-1.jpg" alt="Culinary practical training" loading="lazy">
+  <img src="assets/culinary-practical-2.jpg" alt="Food preparation and plating practical" loading="lazy">
+  <img src="assets/culinary-team.jpg" alt="VHTTI culinary trainees working as a team" loading="lazy">
+  <div class="campus-banner-caption"><h2>Welcome to VHTTI</h2><p>Learning, practical skills and professional excellence in hospitality and tourism.</p></div>
+ </div>
 </section>
 
 <section class="hero">
@@ -143,15 +168,16 @@ footer strong{color:var(--gold)}
 <main class="container">
  <h2 class="section-heading">Explore the Portal</h2>
  <div class="portal-grid" id="home-grid">
-  <button class="portal-card" data-page="about"><span class="tile-icon tile-green">🏛️</span><h3>About VHTTI</h3><p>Learn about the Institute, its mandate and training environment.</p><span class="arrow-hint">Open section →</span></button>
-  <button class="portal-card" data-page="announcements"><span class="tile-icon tile-gold">📢</span><h3>Announcements</h3><p>Important notices, updates and institutional announcements.</p><span class="arrow-hint">Open section →</span></button>
-  <button class="portal-card" data-page="timetable"><span class="tile-icon tile-blue">🗓️</span><h3>Class Timetable</h3><p>View class schedules by NTA level, programme and stream.</p><span class="arrow-hint">Open timetable →</span></button>
-  <button class="portal-card" data-page="results"><span class="tile-icon tile-green">🎓</span><h3>Examination Results</h3><p>Access examination results through the official channel.</p><span class="arrow-hint">Open section →</span></button>
-  <button class="portal-card" data-page="documents"><span class="tile-icon tile-blue">📁</span><h3>Institutional Documents</h3><p>Academic calendar, fees, admission information and policies.</p><span class="arrow-hint">View documents →</span></button>
-  <button class="portal-card" data-page="shortcourses"><span class="tile-icon tile-gold">📚</span><h3>Short Courses</h3><p>Explore short courses offered by VHTTI.</p><span class="arrow-hint">View courses →</span></button>
-  <button class="portal-card" data-page="services"><span class="tile-icon tile-green">🌐</span><h3>Student Online Services</h3><p>Access student support and online service links.</p><span class="arrow-hint">Open services →</span></button>
-  <button class="portal-card" data-page="evaluation"><span class="tile-icon tile-blue">📝</span><h3>Module Evaluation</h3><p>Provide feedback on module delivery and teaching.</p><span class="arrow-hint">Open evaluation →</span></button>
-  <button class="portal-card" data-page="jobs"><span class="tile-icon tile-gold">💼</span><h3>Job Opportunities</h3><p>View job opportunities and career notices.</p><span class="arrow-hint">Open section →</span></button>
+  <button class="portal-card" data-page="about"><span class="tile-icon tile-green">🏛️</span><h3>About VHTTI</h3><p>Discover our institute, mandate, vision and training environment.</p><span class="arrow-hint">Explore →</span></button>
+  <button class="portal-card" data-page="announcements"><span class="tile-icon tile-gold">📢</span><h3>Announcements</h3><p>Official notices, updates, vacancies and opportunities.</p><span class="arrow-hint">View announcements →</span></button>
+  <button class="portal-card" data-page="timetable"><span class="tile-icon tile-blue">🗓️</span><h3>Class Timetable</h3><p>View class schedules by NTA level and programme.</p><span class="arrow-hint">View timetable →</span></button>
+  <button class="portal-card" data-page="examination"><span class="new-badge">NEW</span><span class="tile-icon tile-green">🎓</span><h3>Examination</h3><p>Results, policies, examination timetable and student verification services.</p><span class="arrow-hint">Open examination →</span></button>
+  <button class="portal-card" data-page="admission"><span class="tile-icon tile-blue">📝</span><h3>Admission</h3><p>Access admission documents, fees and application information.</p><span class="arrow-hint">View admission →</span></button>
+  <button class="portal-card" data-page="quality"><span class="tile-icon tile-gold">⭐</span><h3>Quality Assurance</h3><p>Participate in module evaluation and quality improvement.</p><span class="arrow-hint">Open section →</span></button>
+  <button class="portal-card" data-page="partners"><span class="tile-icon tile-green">🤝</span><h3>Our Partners</h3><p>Discover VHTTI collaborations and institutional partners.</p><span class="arrow-hint">Explore partners →</span></button>
+  <button class="portal-card" data-page="vhttiso"><span class="tile-icon tile-blue">🏅</span><h3>VHTTISO</h3><p>Student organisation information and codes of conduct.</p><span class="arrow-hint">Open VHTTISO →</span></button>
+  <button class="portal-card" data-page="attachment"><span class="tile-icon tile-gold">🧳</span><h3>Industrial Attachment</h3><p>Information and guidance for workplace learning.</p><span class="arrow-hint">Open section →</span></button>
+  <button class="portal-card" data-page="shortcourses"><span class="new-badge">NEW</span><span class="tile-icon tile-green">📚</span><h3>Short Courses</h3><p>Explore professional short courses offered by VHTTI.</p><span class="arrow-hint">View courses →</span></button>
  </div>
 
  <section class="page" id="page-about">
@@ -203,60 +229,65 @@ footer strong{color:var(--gold)}
  </section>
 
  <section class="page" id="page-announcements">
-  <div class="page-top"><h2>Announcements</h2><button class="back-btn" data-home>← Back to Home</button></div>
-  <div class="notice">Official announcements and notices will be published in this section. New notices can be added as they become available.</div>
- </section>
+   <div class="page-top"><h2>Announcements</h2><button class="back-btn" data-home>← Back to Home</button></div>
+   <div class="notice">Official institutional announcements, important notices, job vacancies and career opportunities will be published here when available.</div>
+   <div class="resource-grid" style="margin-top:14px"><article class="resource"><h3>Institutional Notices</h3><p>Updates and notices from VHTTI management and academic departments.</p><span class="pending">Updates will be posted here</span></article><article class="resource"><h3>Jobs &amp; Opportunities</h3><p>Verified job vacancies, scholarships, internships and other opportunities for students and graduates.</p><span class="pending">No current notices published</span></article></div>
+  </section>
 
- <section class="page" id="page-results">
-  <div class="page-top"><h2>Examination Results</h2><button class="back-btn" data-home>← Back to Home</button></div>
-  <div class="notice">The examination results service is being prepared. Results should only be accessed through an authorised and secure channel to protect students’ personal information.</div>
-  <span class="pending">Service Coming Soon</span>
- </section>
+  <section class="page" id="page-examination">
+   <div class="page-top"><h2>Examination</h2><button class="back-btn" data-home>← Back to Home</button></div>
+   <div class="resource-grid">
+    <article class="resource"><h3>Examination Results</h3><p>Access examination results through the authorised institutional channel.</p><span class="pending">Service Coming Soon</span></article>
+    <article class="resource"><h3>Examination Policy</h3><p>Institutional examination policies, regulations and assessment guidance.</p><span class="pending">Document Coming Soon</span></article>
+    <article class="resource"><h3>Examination Timetable</h3><p>View official examination schedules when published.</p><span class="pending">Timetable Coming Soon</span></article>
+    <a class="resource" href="https://os.nacte.go.tz/avn/index.php?r=site%2Fhome" target="_blank" rel="noopener noreferrer"><h3>Request AVN</h3><p>Access the official online service for requesting an AVN.</p><span class="arrow-hint">Open official service →</span></a>
+    <a class="resource" href="https://www.nactvet.go.tz/student-information-verification" target="_blank" rel="noopener noreferrer"><h3>Student Information Verification</h3><p>Verify student information through the official NACTVET service.</p><span class="arrow-hint">Open NACTVET service →</span></a>
+   </div>
+  </section>
 
- <section class="page" id="page-documents">
-  <div class="page-top"><h2>Institutional Documents</h2><button class="back-btn" data-home>← Back to Home</button></div>
-  <div class="resource-grid">
-   <article class="resource"><h3>Academic Calendar</h3><p>Academic calendar for the 2026/2027 academic year.</p><div class="actions"><a class="action-btn" target="_blank" rel="noopener" href="Academic_Calendar_2026-2027.pdf?v=20261118">View Document</a><a class="action-btn download-btn" download href="Academic_Calendar_2026-2027.pdf?v=20261118">Download</a></div></article>
-   <article class="resource"><h3>Fee Structure</h3><p>Tuition and other fees for the 2026/2027 academic year.</p><div class="actions"><a class="action-btn" target="_blank" rel="noopener" href="Fee_Structure_2026-2027.pdf?v=20261118">View Document</a><a class="action-btn download-btn" download href="Fee_Structure_2026-2027.pdf?v=20261118">Download</a></div></article>
-   <article class="resource"><h3>Admission Form and Guide</h3><p>Application procedures and admission guidelines.</p><div class="actions"><a class="action-btn" target="_blank" rel="noopener" href="Application_Form_and_Admission_Guide_2026-2027.pdf?v=20261118">View Document</a><a class="action-btn download-btn" download href="Application_Form_and_Admission_Guide_2026-2027.pdf?v=20261118">Download</a></div></article>
-   <article class="resource"><h3>Joining Instructions</h3><p>Joining instructions for admitted students.</p><span class="pending">Document Coming Soon</span></article>
-   <article class="resource"><h3>Examination Policy</h3><p>Institutional examination policies and regulations.</p><span class="pending">Document Coming Soon</span></article>
-   <article class="resource"><h3>Industrial Attachment Policy</h3><p>Guidelines governing students’ industrial attachment.</p><span class="pending">Document Coming Soon</span></article>
-   <article class="resource"><h3>VHTTI Codes of Conduct</h3><p>Institutional codes of conduct and regulations.</p><span class="pending">Document Coming Soon</span></article>
-  </div>
- </section>
+  <section class="page" id="page-admission">
+   <div class="page-top"><h2>Admission</h2><button class="back-btn" data-home>← Back to Home</button></div>
+   <div class="resource-grid">
+    <article class="resource"><h3>Academic Calendar</h3><p>Academic calendar for the 2026/2027 academic year.</p><div class="actions"><a class="action-btn" target="_blank" rel="noopener" href="Academic_Calendar_2026-2027.pdf?v=20261118">View Document</a><a class="action-btn download-btn" download href="Academic_Calendar_2026-2027.pdf?v=20261118">Download</a></div></article>
+    <article class="resource"><h3>Fee Structure</h3><p>Tuition and other fees for the 2026/2027 academic year.</p><div class="actions"><a class="action-btn" target="_blank" rel="noopener" href="Fee_Structure_2026-2027.pdf?v=20261118">View Document</a><a class="action-btn download-btn" download href="Fee_Structure_2026-2027.pdf?v=20261118">Download</a></div></article>
+    <article class="resource"><h3>Application Form</h3><p>Application procedures and admission guidelines.</p><div class="actions"><a class="action-btn" target="_blank" rel="noopener" href="Application_Form_and_Admission_Guide_2026-2027.pdf?v=20261118">View Form &amp; Guide</a><a class="action-btn download-btn" download href="Application_Form_and_Admission_Guide_2026-2027.pdf?v=20261118">Download</a></div></article>
+    <article class="resource"><h3>Joining Instructions</h3><p>Joining instructions for admitted students.</p><span class="pending">Document Coming Soon</span></article>
+    <article class="resource"><h3>Medical Form</h3><p>Medical examination form for newly admitted students.</p><span class="pending">Form Coming Soon</span></article>
+    <a class="resource" href="https://nacte.go.tz/msimbo-find/" target="_blank" rel="noopener noreferrer"><h3>Msimbo Find</h3><p>Access the official Msimbo Find service.</p><span class="arrow-hint">Open official service →</span></a>
+   </div>
+  </section>
 
- <section class="page" id="page-shortcourses">
-  <div class="page-top"><h2>Short Courses</h2><button class="back-btn" data-home>← Back to Home</button></div>
-  <div class="resource">
-   <h3>VHTTI Short Courses</h3><p>Explore the short course programmes offered by the Institute.</p>
-   <div class="actions"><a class="action-btn" target="_blank" rel="noopener" href="VHTTI_Short_Courses_Tangazo.pdf?v=20261118">View Leaflet</a><a class="action-btn download-btn" download href="VHTTI_Short_Courses_Tangazo.pdf?v=20261118">Download</a></div>
-  </div>
- </section>
+  <section class="page" id="page-quality">
+   <div class="page-top"><h2>Quality Assurance</h2><button class="back-btn" data-home>← Back to Home</button></div>
+   <p class="info-list">Your feedback supports continuous improvement in teaching, learning and the delivery of VHTTI programmes.</p>
+   <div class="resource-grid">
+    <article class="resource"><h3>Module Evaluation – Semester 1</h3><p>Module evaluation questionnaire for Semester 1.</p><span class="pending">Evaluation form Coming Soon</span></article>
+    <article class="resource"><h3>Module Evaluation – Semester 2</h3><p>Module evaluation questionnaire for Semester 2.</p><span class="pending">Evaluation form Coming Soon</span></article>
+   </div>
+  </section>
 
- <section class="page" id="page-services">
-  <div class="page-top"><h2>Student Online Services</h2><button class="back-btn" data-home>← Back to Home</button></div>
-  <div class="resource-grid">
-   <a class="resource" href="https://os.nacte.go.tz/avn/index.php?r=site%2Fhome" target="_blank" rel="noopener noreferrer"><h3>Request AVN</h3><p>Access the official online service for requesting an AVN.</p></a>
-   <article class="resource"><h3>Suggestions &amp; Feedback</h3><p>Share ideas, concerns, comments and suggestions to support improvement of the Institute. Anonymous feedback may be enabled in the form.</p><span class="pending">Feedback form Coming Soon</span></article>
-  </div>
- </section>
+  <section class="page" id="page-partners">
+   <div class="page-top"><h2>Our Partners</h2><button class="back-btn" data-home>← Back to Home</button></div>
+   <div class="notice">This section will feature VHTTI's institutional, academic and industry partners. Partner profiles and details will be added soon.</div>
+   <span class="pending" style="margin-top:14px">Content Coming Soon</span>
+  </section>
 
- <section class="page" id="page-evaluation">
-  <div class="page-top"><h2>Module Evaluation</h2><button class="back-btn" data-home>← Back to Home</button></div>
-  <p class="info-list">Use this section to evaluate the modules taught during the semester, including module delivery and teaching.</p>
-  <div class="resource-grid">
-   <article class="resource"><h3>Semester I</h3><p>Module evaluation questionnaire for Semester I.</p><span class="pending">Evaluation form Coming Soon</span></article>
-   <article class="resource"><h3>Semester II</h3><p>Module evaluation questionnaire for Semester II.</p><span class="pending">Evaluation form Coming Soon</span></article>
-  </div>
- </section>
+  <section class="page" id="page-vhttiso">
+   <div class="page-top"><h2>VHTTISO</h2><button class="back-btn" data-home>← Back to Home</button></div>
+   <div class="notice">This section will provide information about VHTTISO, student leadership and student activities.</div>
+   <div class="resource-grid" style="margin-top:14px"><article class="resource"><h3>VHTTISO Information</h3><p>Organisation structure, activities and updates will be provided here.</p><span class="pending">Content Coming Soon</span></article><article class="resource"><h3>Codes of Conduct</h3><p>Student codes of conduct and relevant guidelines.</p><span class="pending">Document Coming Soon</span></article></div>
+  </section>
 
- <section class="page" id="page-jobs">
-  <div class="page-top"><h2>Job Opportunities</h2><button class="back-btn" data-home>← Back to Home</button></div>
-  <div class="notice">Job vacancies and career opportunities relevant to students and graduates will be posted here when verified notices are available.</div>
-  <span class="pending">No current notices published</span>
- </section>
-</main>
+  <section class="page" id="page-attachment">
+   <div class="page-top"><h2>Industrial Attachment</h2><button class="back-btn" data-home>← Back to Home</button></div>
+   <div class="notice">This section will provide students with industrial attachment information, procedures, important dates and relevant documents.</div>
+   <div class="resource-grid" style="margin-top:14px"><article class="resource"><h3>Industrial Attachment Guidelines</h3><p>Guidance on placement, supervision, assessment and reporting.</p><span class="pending">Document Coming Soon</span></article><article class="resource"><h3>Industrial Attachment Policy</h3><p>Institutional policy governing students' industrial attachment.</p><span class="pending">Document Coming Soon</span></article></div>
+  </section>
+
+  <section class="page" id="page-shortcourses">
+   <div class="page-top"><h2>Short Courses</h2><button class="back-btn" data-home>← Back to Home</button></div>
+   <div class="resource"><h3>VHTTI Short Courses</h3><p>Explore the short course programmes offered by the Institute.</p><div class="actions"><a class="action-btn" target="_blank" rel="noopener" href="VHTTI_Short_Courses_Tangazo.pdf?v=20261118">View Leaflet</a><a class="action-btn download-btn" download href="VHTTI_Short_Courses_Tangazo.pdf?v=20261118">Download</a></div></div>
+  </section></main>
 
 <!-- CLASS TIMETABLE MODAL -->
 <div class="timetable-modal" id="timetable-modal" aria-hidden="true">
@@ -277,6 +308,7 @@ footer strong{color:var(--gold)}
  <strong>VETA Hotel and Tourism Training Institute (VHTTI)</strong><br>
  Block J, Plot No. 262, Njiro, P.O. Box 1434, Arusha, Tanzania<br>
  Email: <a href="mailto:vhtti@veta.go.tz" style="color:#fff">vhtti@veta.go.tz</a><br>
+  Telephone: <a href="tel:+255741500530" style="color:#fff">+255 741 500 530</a><br>
  VHTTI Digital Portal • Academic Year 2026/2027
 </footer>
 
@@ -299,6 +331,18 @@ document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("clic
  showPage(page);
 }));
 document.querySelectorAll("[data-home]").forEach(btn=>btn.addEventListener("click",showHome));
+
+// Automatic campus slideshow
+(function(){
+ const slides = Array.from(document.querySelectorAll("#campus-slideshow > img"));
+ if(slides.length < 2) return;
+ let current = 0;
+ window.setInterval(() => {
+   slides[current].classList.remove("is-active");
+   current = (current + 1) % slides.length;
+   slides[current].classList.add("is-active");
+ }, 5000);
+})();
 </script>
 
 <script>
