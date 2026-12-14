@@ -96,7 +96,7 @@ footer strong{color:var(--gold)}
 .campus-banner{max-width:1240px;margin:0 auto 0;padding:0 20px}
 .campus-banner-inner{height:clamp(210px,32vw,380px);border-radius:22px;overflow:hidden;position:relative;background:#123d2b;box-shadow:0 10px 30px rgba(16,75,50,.12)}
 /* Right-to-left campus slideshow */
-.campus-banner-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;background:#123d2b;transform:translateX(0);transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+.campus-banner-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;background:#123d2b;transform:translateX(0);transition:transform .9s cubic-bezier(.22,.61,.36,1)}
 .campus-banner-inner img.slide-next{transform:translateX(100%);z-index:1}
 .campus-banner-inner img.slide-current{transform:translateX(0);z-index:1}
 .campus-banner-inner img.slide-leaving{transform:translateX(-100%);z-index:1}
