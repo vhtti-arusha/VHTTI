@@ -92,19 +92,18 @@ footer strong{color:var(--gold)}
  .timetable-dialog{padding:14px}.timetable-controls{display:grid;grid-template-columns:1fr}.timetable-controls label{min-width:0}
 }
 
-/* Campus photo banner and institutional gallery */
-.campus-banner{max-width:1240px;margin:0 auto 0;padding:0 20px}
-/* A slightly shorter desktop frame preserves more of each landscape photo. */
-.campus-banner-inner{height:clamp(250px,26vw,340px);border-radius:22px;overflow:hidden;position:relative;background:#123d2b;box-shadow:0 10px 30px rgba(16,75,50,.12)}
-/* Continuous right-to-left campus slideshow */
-.campus-banner-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;background:#123d2b;transform:translateX(0);transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+/* Full-width, seamless campus photo banner */
+.campus-banner{width:100%;max-width:none;margin:0;padding:0;background:#123d2b}
+.campus-banner-inner{width:100%;height:clamp(360px,56.25vw,620px);border-radius:0;overflow:hidden;position:relative;background:#123d2b;box-shadow:none;isolation:isolate}
+/* Show the complete photo on desktop; the green background fills any side space. */
+.campus-banner-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;background:#123d2b;transform:translateX(0);transition:transform .9s cubic-bezier(.22,.61,.36,1)}
 .campus-banner-inner img.slide-next{transform:translateX(100%);z-index:1}
 .campus-banner-inner img.slide-current{transform:translateX(0);z-index:1}
 .campus-banner-inner img.slide-leaving{transform:translateX(-100%);z-index:1}
-@media(max-width:760px){.campus-banner-inner{height:clamp(210px,48vw,290px)}}
+@media(max-width:760px){.campus-banner-inner{height:clamp(230px,58vw,390px)}.campus-banner-inner img{object-fit:contain}}
 @media(prefers-reduced-motion:reduce){.campus-banner-inner img{transition-duration:.01ms}}
-/* Subtle VHTTI-green gradient blended over the photograph. */
-.campus-banner-inner:after{content:'';position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(20,122,85,.38) 0%,rgba(20,122,85,.13) 38%,rgba(20,122,85,0) 76%),linear-gradient(90deg,rgba(16,63,54,.20),rgba(20,122,85,.04) 58%,rgba(20,122,85,0) 100%)}
+/* More visible VHTTI-green gradient, softly blended across the image. */
+.campus-banner-inner:after{content:'';position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(15,105,69,.62) 0%,rgba(20,122,85,.34) 35%,rgba(20,122,85,.08) 72%,rgba(20,122,85,0) 100%),linear-gradient(90deg,rgba(12,75,52,.38) 0%,rgba(20,122,85,.13) 28%,rgba(20,122,85,.10) 72%,rgba(12,75,52,.38) 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,.82),#000 12%,#000 88%,rgba(0,0,0,.82))}
 .campus-banner-caption{position:absolute;z-index:3;left:clamp(18px,4vw,45px);bottom:clamp(16px,4vw,35px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4);max-width:620px}
 .campus-banner-caption h2{font-size:clamp(23px,3.5vw,38px);margin:0 0 8px;line-height:1.15}
 .campus-banner-caption p{margin:0;font-size:clamp(13px,1.6vw,16px);line-height:1.55}
@@ -156,11 +155,6 @@ footer strong{color:var(--gold)}
   <img id="campus-slideshow-image" src="assets/campus-hero.png" alt="VHTTI campus" loading="eager">
   <div class="campus-banner-caption"><h2>Welcome to VHTTI</h2><p>Learning, practical skills and professional excellence in hospitality and tourism.</p></div>
  </div>
-</section>
-
-<section class="hero">
- <h2>VHTTI Digital Portal</h2>
- <p>Access institutional information, academic resources, student services and important updates through one convenient digital platform.</p>
 </section>
 
 <main class="container">
@@ -338,7 +332,7 @@ footer strong{color:var(--gold)}
 
  function loadNextSlide(candidateIndex, attempts) {
   if (attempts >= slides.length) {
-   window.setTimeout(showNextSlide, 5000);
+   window.setTimeout(showNextSlide, 2000);
    return;
   }
   const nextIndex = (candidateIndex + slides.length) % slides.length;
@@ -360,7 +354,7 @@ footer strong{color:var(--gold)}
     }
     current = nextIndex;
     incoming.id = "campus-slideshow-image";
-    window.setTimeout(showNextSlide, 5000);
+    window.setTimeout(showNextSlide, 2000);
    }));
   };
   incoming.onerror = () => loadNextSlide(nextIndex + 1, attempts + 1);
@@ -369,8 +363,8 @@ footer strong{color:var(--gold)}
  function showNextSlide() {
   loadNextSlide(current + 1, 0);
  }
- // Wait five seconds on the opening image, then keep cycling indefinitely.
- window.setTimeout(showNextSlide, 5000);
+ // Change the opening image after two seconds, then keep cycling indefinitely.
+ window.setTimeout(showNextSlide, 2000);
 })();
 </script>
 <script>
