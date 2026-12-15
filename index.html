@@ -94,15 +94,18 @@ footer strong{color:var(--gold)}
 
 /* Campus photo banner and institutional gallery */
 .campus-banner{max-width:1240px;margin:0 auto 0;padding:0 20px}
-.campus-banner-inner{height:clamp(210px,32vw,380px);border-radius:22px;overflow:hidden;position:relative;background:#123d2b;box-shadow:0 10px 30px rgba(16,75,50,.12)}
-/* Right-to-left campus slideshow */
+/* A slightly shorter desktop frame preserves more of each landscape photo. */
+.campus-banner-inner{height:clamp(250px,26vw,340px);border-radius:22px;overflow:hidden;position:relative;background:#123d2b;box-shadow:0 10px 30px rgba(16,75,50,.12)}
+/* Continuous right-to-left campus slideshow */
 .campus-banner-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;background:#123d2b;transform:translateX(0);transition:transform .9s cubic-bezier(.22,.61,.36,1)}
 .campus-banner-inner img.slide-next{transform:translateX(100%);z-index:1}
 .campus-banner-inner img.slide-current{transform:translateX(0);z-index:1}
 .campus-banner-inner img.slide-leaving{transform:translateX(-100%);z-index:1}
+@media(max-width:760px){.campus-banner-inner{height:clamp(210px,48vw,290px)}}
 @media(prefers-reduced-motion:reduce){.campus-banner-inner img{transition-duration:.01ms}}
-.campus-banner-inner:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,43,28,.52),rgba(9,43,28,.05) 80%)}
-.campus-banner-caption{position:absolute;z-index:2;left:clamp(18px,4vw,45px);bottom:clamp(16px,4vw,35px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35);max-width:620px}
+/* Subtle VHTTI-green gradient blended over the photograph. */
+.campus-banner-inner:after{content:'';position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(20,122,85,.38) 0%,rgba(20,122,85,.13) 38%,rgba(20,122,85,0) 76%),linear-gradient(90deg,rgba(16,63,54,.20),rgba(20,122,85,.04) 58%,rgba(20,122,85,0) 100%)}
+.campus-banner-caption{position:absolute;z-index:3;left:clamp(18px,4vw,45px);bottom:clamp(16px,4vw,35px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4);max-width:620px}
 .campus-banner-caption h2{font-size:clamp(23px,3.5vw,38px);margin:0 0 8px;line-height:1.15}
 .campus-banner-caption p{margin:0;font-size:clamp(13px,1.6vw,16px);line-height:1.55}
 .photo-gallery{margin-top:26px}
@@ -309,24 +312,36 @@ footer strong{color:var(--gold)}
 
 <script>
 (() => {
+ // All paths below match image files currently stored in the assets folder.
  const slides = [
   {src:"assets/F24A0524.JPG.jpeg", alt:"VHTTI students during practical training"},
   {src:"assets/F24A1205.JPG.jpeg", alt:"VHTTI students and guests in a training session"},
   {src:"assets/IMG_0187.JPG (1).jpeg", alt:"VHTTI campus building"},
   {src:"assets/banner-award-presentation.webp", alt:"VHTTI student receiving an award"},
-  {src:"assets/banner-industry-visit.webp", alt:"VHTTI students during an industry visit"},
   {src:"assets/banner-outdoor-training.webp", alt:"VHTTI students in outdoor practical training"},
   {src:"assets/banner-graduation-group.webp", alt:"VHTTI graduation group"},
-  {src:"assets/banner-graduation-ceremony.webp", alt:"VHTTI graduation ceremony"}
+  {src:"assets/banner-graduation-ceremony.webp", alt:"VHTTI graduation ceremony"},
+  {src:"assets/campus-building-2.jpg", alt:"VHTTI campus building"},
+  {src:"assets/campus-garden.jpg", alt:"VHTTI campus garden"},
+  {src:"assets/campus-main-building.jpg", alt:"VHTTI main campus building"},
+  {src:"assets/classroom-learning-1.jpg", alt:"VHTTI classroom learning"},
+  {src:"assets/classroom-learning-2.jpg", alt:"VHTTI students in class"},
+  {src:"assets/culinary-practical-1.jpg", alt:"VHTTI culinary practical training"},
+  {src:"assets/culinary-practical-2.jpg", alt:"VHTTI culinary students at work"},
+  {src:"assets/culinary-team.jpg", alt:"VHTTI culinary team"}
  ];
  const frame = document.querySelector(".campus-banner-inner");
  const firstImage = document.getElementById("campus-slideshow-image");
  if (!frame || !firstImage || slides.length < 2) return;
- let current = 0;
+ let current = -1;
  firstImage.classList.add("slide-current");
 
- function showNextSlide() {
-  const nextIndex = (current + 1) % slides.length;
+ function loadNextSlide(candidateIndex, attempts) {
+  if (attempts >= slides.length) {
+   window.setTimeout(showNextSlide, 5000);
+   return;
+  }
+  const nextIndex = (candidateIndex + slides.length) % slides.length;
   const nextSlide = slides[nextIndex];
   const incoming = new Image();
   incoming.alt = nextSlide.alt;
@@ -338,19 +353,24 @@ footer strong{color:var(--gold)}
    requestAnimationFrame(() => requestAnimationFrame(() => {
     incoming.classList.remove("slide-next");
     incoming.classList.add("slide-current");
-    if (outgoing) {
+    if (outgoing && outgoing !== incoming) {
      outgoing.classList.remove("slide-current");
      outgoing.classList.add("slide-leaving");
      outgoing.addEventListener("transitionend", () => outgoing.remove(), {once:true});
     }
     current = nextIndex;
     incoming.id = "campus-slideshow-image";
+    window.setTimeout(showNextSlide, 5000);
    }));
   };
-  incoming.onerror = () => { /* Keep the current slide if an image cannot load. */ };
+  incoming.onerror = () => loadNextSlide(nextIndex + 1, attempts + 1);
   incoming.src = nextSlide.src;
  }
- window.setInterval(showNextSlide, 5000);
+ function showNextSlide() {
+  loadNextSlide(current + 1, 0);
+ }
+ // Wait five seconds on the opening image, then keep cycling indefinitely.
+ window.setTimeout(showNextSlide, 5000);
 })();
 </script>
 <script>
