@@ -128,6 +128,11 @@ footer strong{color:var(--gold)}
 .brand-contact a{color:#fff;text-decoration:none}
 .brand-contact a:hover{text-decoration:underline}
 .resource{box-shadow:0 4px 14px rgba(16,63,54,.035);transition:transform .18s,border-color .18s}
+.resource a{ text-decoration:none }
+.resource .actions .action-btn{min-height:40px}
+.resource .actions .download-btn{background:var(--gold);color:#263746}
+.resource .actions .action-btn:hover{filter:brightness(.96)}
+
 .resource:hover{transform:translateY(-2px);border-color:#B8D8CE}
 @media(max-width:600px){.new-badge{width:36px;height:36px}}
 </style>
@@ -231,9 +236,9 @@ footer strong{color:var(--gold)}
    <div class="resource-grid">
     <article class="resource"><h3>Examination Results</h3><p>Access examination results through the authorised institutional channel.</p><span class="pending">Service Coming Soon</span></article>
     <article class="resource"><h3>Examination Policy</h3><p>Institutional examination policies, regulations and assessment guidance.</p><span class="pending">Document Coming Soon</span></article>
-    <a class="resource" href="assets/examination-timetable-semester-1-2026-2027.pdf.pdf" target="_blank" rel="noopener noreferrer"><h3>Examination Timetable</h3><p>View or download the official End-of-Semester One Examination Timetable for Academic Year 2026/2027.</p><span class="arrow-hint">Open examination timetable →</span></a>
-    <a class="resource" href="https://os.nacte.go.tz/avn/index.php?r=site%2Fhome" target="_blank" rel="noopener noreferrer"><h3>Request AVN</h3><p>Access the official online service for requesting an AVN.</p><span class="arrow-hint">Open official service →</span></a>
-    <a class="resource" href="https://www.nactvet.go.tz/student-information-verification" target="_blank" rel="noopener noreferrer"><h3>Student Information Verification</h3><p>Verify student information through the official NACTVET service.</p><span class="arrow-hint">Open NACTVET service →</span></a>
+    <article class="resource"><h3>Examination Timetable</h3><p>End-of-Semester One Examination Timetable – Academic Year 2026/2027.</p><div class="actions"><a class="action-btn" href="assets/examination-timetable-semester-1-2026-2027.pdf.pdf" target="_blank" rel="noopener noreferrer">👁️ View</a><a class="action-btn download-btn" href="assets/examination-timetable-semester-1-2026-2027.pdf.pdf" download>⬇️ Download</a></div></article>
+    <article class="resource"><h3>Request AVN</h3><p>Apply for your Award Verification Number through the official service.</p><div class="actions"><a class="action-btn" href="https://os.nacte.go.tz/avn/index.php?r=site%2Fhome" target="_blank" rel="noopener noreferrer">📝 Request AVN</a></div></article>
+    <article class="resource"><h3>Student Information Verification</h3><p>Verify your student information through the official NACTVET service.</p><div class="actions"><a class="action-btn" href="https://www.nactvet.go.tz/student-information-verification" target="_blank" rel="noopener noreferrer">🔎 Verify Information</a></div></article>
    </div>
   </section>
 
