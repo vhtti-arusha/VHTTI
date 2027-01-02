@@ -6,13 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="theme-color" content="#176B45">
+<meta name="theme-color" content="#102F52">
 <title>VHTTI Digital Portal</title>
 <style>
 :root{
- --green:#147A55;--deep:#103F36;--blue:#236B9A;--gold:#E7B93F;
- --off:#F3F7F6;--white:#fff;--text:#243746;--muted:#687987;
- --line:#DCE8E5;--softgreen:#E4F3EC;--softblue:#E5F1F9;--softgold:#FFF5D9;
+ --green:#1769AA;--deep:#102F52;--blue:#2587C8;--gold:#E7B93F;
+ --off:#F3F7FB;--white:#fff;--text:#243746;--muted:#687987;
+ --line:#DCE6F0;--softgreen:#E6F1FA;--softblue:#E5F1F9;--softgold:#FFF5D9;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -135,9 +135,50 @@ footer strong{color:var(--gold)}
 
 .resource:hover{transform:translateY(-2px);border-color:#B8D8CE}
 @media(max-width:600px){.new-badge{width:36px;height:36px}}
+
+/* Permanent blue-led VHTTI theme */
+header{background:linear-gradient(118deg,#0D2747 0%,#14558A 58%,#1979B5 100%)}
+.hero h2,.section-heading,.page h2,.resource h3,.timetable-heading{color:#102F52}
+.portal-card{box-shadow:0 5px 18px rgba(16,47,82,.07)}
+.portal-card:hover,.portal-card:focus-visible{box-shadow:0 10px 24px rgba(16,47,82,.14);outline-color:#A9CDEB}
+.tile-blue{background:#DCEBFA}.tile-gold{background:#FFF0C2}
+.back-btn,.action-btn{background:#1769AA}.back-btn:hover,.action-btn:hover{background:#102F52}
+.download-btn{background:#E7B93F;color:#263746}
+footer{background:#102F52}
+.timetable-modal-backdrop{background:rgba(7,25,48,.72)}
+.timetable th{background:#123B65}
+/* New Year 2027 celebration overlay (automatically expires after January 2027). */
+.newyear-overlay{position:fixed;inset:0;z-index:20000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,18,39,.78);backdrop-filter:blur(5px)}
+.newyear-overlay.is-visible{display:flex;animation:nyFadeIn .45s ease both}
+.newyear-card{position:relative;isolation:isolate;overflow:hidden;width:min(560px,100%);min-height:360px;padding:48px 26px 32px;text-align:center;color:#fff;border:1px solid rgba(255,220,130,.55);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,#245F91 0%,#12365D 48%,#091B35 100%);box-shadow:0 24px 80px rgba(0,0,0,.4)}
+.newyear-card:before,.newyear-card:after{content:"✦  ✧  ✦  ✧  ✦";position:absolute;left:-10%;right:-10%;color:#F6D77A;letter-spacing:18px;font-size:19px;white-space:nowrap;opacity:.7;animation:nyDrift 7s linear infinite;pointer-events:none}
+.newyear-card:before{top:22px}.newyear-card:after{bottom:22px;animation-delay:-3.5s}
+.newyear-kicker{margin:0 0 12px;color:#F6D77A;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.newyear-card h2{margin:0;color:#fff;font-size:clamp(34px,8vw,58px);line-height:1.05;text-shadow:0 4px 20px rgba(0,0,0,.25)}
+.newyear-card h2 span{display:block;color:#F6D77A}
+.newyear-message{max-width:410px;margin:18px auto 24px;color:#E5F0FC;font-size:15px;line-height:1.65}
+.newyear-continue{border:0;border-radius:999px;padding:12px 25px;background:#E7B93F;color:#102F52;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 5px 18px rgba(231,185,63,.25)}
+.newyear-continue:hover{background:#F5D77E;transform:translateY(-1px)}
+.newyear-close{position:absolute;top:12px;right:14px;z-index:3;width:36px;height:36px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:23px;cursor:pointer}
+.spark-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.spark{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#FFE69A;box-shadow:0 0 9px 2px rgba(255,220,120,.8);animation:nySpark var(--d) ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes nyFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes nySpark{0%,100%{transform:translate(0,12px) scale(.25);opacity:0}45%{opacity:1}65%{transform:translate(var(--dx),-65px) scale(1.15);opacity:.95}}
+@keyframes nyDrift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@media(prefers-reduced-motion:reduce){.newyear-overlay.is-visible{animation:none}.spark,.newyear-card:before,.newyear-card:after{animation:none}}
 </style>
 </head>
 <body>
+<div class="newyear-overlay" id="newyear-overlay" role="dialog" aria-modal="true" aria-labelledby="newyear-title" aria-describedby="newyear-message">
+ <div class="newyear-card">
+  <div class="spark-field" id="spark-field" aria-hidden="true"></div>
+  <button class="newyear-close" id="newyear-close" type="button" aria-label="Close welcome message">×</button>
+  <p class="newyear-kicker">VHTTI Digital Portal</p>
+  <h2 id="newyear-title">Happy New <span>Year 2027!</span></h2>
+  <p class="newyear-message" id="newyear-message">Wishing our students, staff, partners and visitors a joyful, successful and inspiring year ahead.</p>
+  <button class="newyear-continue" id="newyear-continue" type="button">Continue to Portal</button>
+ </div>
+</div>
 <header>
  <div class="brand">
   <div class="brand-logo-wrap"><img class="brand-logo" src="Tanzania_Coat_of_Arms_Cropped.png" alt="Nembo ya Taifa la Tanzania"></div>
@@ -466,6 +507,42 @@ document.addEventListener("keydown", event => { if(event.key === "Escape") close
 updateProgrammes();
 display.innerHTML = '<p class="timetable-empty">Choose a programme, then select View Timetable.</p>';
 
+</script>
+
+<script>
+(() => {
+ const overlay = document.getElementById('newyear-overlay');
+ const field = document.getElementById('spark-field');
+ if (!overlay || !field) return;
+ // Use the visitor's local calendar date. The greeting expires on 1 February 2027.
+ const now = new Date();
+ const expiry = new Date(2027, 1, 1, 0, 0, 0, 0);
+ if (now >= expiry) return;
+ // Show once per browser tab session, rather than on every internal page interaction.
+ try { if (sessionStorage.getItem('vhttiNewYear2027Seen') === 'yes') return; } catch (e) {}
+ for (let i = 0; i < 42; i++) {
+  const spark = document.createElement('i');
+  spark.className = 'spark';
+  spark.style.setProperty('--x', (4 + Math.random() * 92) + '%');
+  spark.style.setProperty('--y', (12 + Math.random() * 76) + '%');
+  spark.style.setProperty('--s', (2 + Math.random() * 4) + 'px');
+  spark.style.setProperty('--d', (1.5 + Math.random() * 2.8) + 's');
+  spark.style.setProperty('--delay', (-Math.random() * 4) + 's');
+  spark.style.setProperty('--dx', ((Math.random() - .5) * 70) + 'px');
+  field.appendChild(spark);
+ }
+ const close = () => {
+  overlay.classList.remove('is-visible');
+  overlay.setAttribute('aria-hidden', 'true');
+  try { sessionStorage.setItem('vhttiNewYear2027Seen', 'yes'); } catch (e) {}
+ };
+ document.getElementById('newyear-close').addEventListener('click', close);
+ document.getElementById('newyear-continue').addEventListener('click', close);
+ overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+ document.addEventListener('keydown', event => { if (event.key === 'Escape' && overlay.classList.contains('is-visible')) close(); });
+ overlay.setAttribute('aria-hidden', 'false');
+ window.setTimeout(() => overlay.classList.add('is-visible'), 350);
+})();
 </script>
 </body>
 </html>
